@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>navgrid.h · srktnc</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --accent: #cff475;
+        --muted: #a8b4c5;
+        --line: #33404f;
+        --panel: #18212d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101722;
+        color: #eef2fa;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        margin: auto;
+        width: min(1100px, 92%);
+        padding-bottom: 48px;
+      }
+      header,
+      nav,
+      .row,
+      .tools,
+      footer {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 36px;
+        border-bottom: 0;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      header strong,
+      .eyebrow,
+      small,
+      footer {
+        font:
+          600 12px ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      header strong:before {
+        content: "";
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        background: var(--accent);
+        box-shadow:
+          6px -5px 0 -2px #101722,
+          6px -5px 0 0 var(--accent);
+        margin-right: 18px;
+      }
+      h1 {
+        letter-spacing: -0.055em;
+        font-size: clamp(42px, 7vw, 78px);
+        margin: 25px 0 0;
+        line-height: 1.2;
+      }
+      h2 {
+        letter-spacing: -0.03em;
+        font-size: 21px;
+        margin: 0 0 14px;
+      }
+      p {
+        color: var(--muted);
+        max-width: 78ch;
+        margin: 0.7em 0 1.35em;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        border: 1px solid #556375;
+        border-radius: 8px;
+        color: inherit;
+        background: #202d3d;
+        padding: 9px 14px;
+        max-width: 100%;
+      }
+      button,
+      select,
+      .upload {
+        cursor: pointer;
+      }
+      button:hover,
+      .upload:hover {
+        border-color: var(--accent);
+      }
+      button.active,
+      .upload {
+        background: var(--accent);
+        color: #101722;
+        border-color: var(--accent);
+        font-weight: 700;
+      }
+      .tools {
+        margin: 24px 0 16px;
+        gap: 8px;
+      }
+      .stats,
+      .split {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .split {
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      }
+      section,
+      .stat {
+        min-width: 0;
+        padding: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow-wrap: anywhere;
+      }
+      .stat b {
+        display: block;
+        font:
+          600 clamp(22px, 3vw, 30px) ui-monospace,
+          monospace;
+        color: var(--accent);
+        margin-top: 8px;
+      }
+      .row {
+        justify-content: space-between;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        gap: 5px;
+      }
+      .row span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .row b {
+        font-family: monospace;
+        color: var(--accent);
+      }
+      .bar {
+        height: 6px;
+        border-radius: 10px;
+        background: var(--accent);
+        margin-top: 3px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        touch-action: none;
+      }
+      #notice {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: var(--accent);
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+      }
+      .timeline {
+        max-height: 480px;
+        overflow: auto;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .chip {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #26364a;
+        font-size: 12px;
+      }
+      @media (max-width: 540px) {
+        section,
+        .stat {
+          padding: 13px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        nav {
+          gap: 9px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>srktnc / C99</strong>
+        <nav>
+          <a href="https://github.com/srktnc/navgrid.h#readme">Guide</a
+          ><a href="https://github.com/srktnc/navgrid.h/releases/latest"
+            >Download ↗</a
+          >
+        </nav>
+      </header>
+      <h1>navgrid.h</h1>
+      <p>
+        Compare A*, Dijkstra, jump point search and flow fields on a four-way
+        grid.
+      </p>
+      <div id="tools" class="tools"></div>
+      <div id="notice" role="status"></div>
+      <div id="stats" class="stats"></div>
+      <div id="view"></div>
+      <footer>v0.1.0 · MIT<span>Local processing · no uploads</span></footer>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        tools = $("tools"),
+        view = $("view"),
+        notice = $("notice");
+      function el(tag, parent, text, cls) {
+        const e = document.createElement(tag);
+        if (text !== undefined) e.textContent = text;
+        if (cls) e.className = cls;
+        if (parent) parent.append(e);
+        return e;
+      }
+      function button(text, fn, parent = tools) {
+        const b = el("button", parent, text);
+        b.onclick = fn;
+        return b;
+      }
+      function stats(values) {
+        $("stats").replaceChildren();
+        for (const [k, v] of Object.entries(values)) {
+          const a = el("div", $("stats"), undefined, "stat");
+          el("small", a, k);
+          el("b", a, v);
+        }
+      }
+      function panel(title, parent = view) {
+        let p = el("section", parent);
+        el("h2", p, title);
+        return p;
+      }
+      function row(p, k, v) {
+        let r = el("div", p, undefined, "row");
+        el("span", r, k);
+        el("b", r, v);
+        return r;
+      }
+      function sizes(v) {
+        let a = Math.abs(v),
+          i = 0;
+        while (a >= 1024 && i < 4) {
+          a /= 1024;
+          i++;
+        }
+        return (
+          (v < 0 ? "−" : "") +
+          a.toFixed(i ? 2 : 0) +
+          " " +
+          ["B", "KiB", "MiB", "GiB", "TiB"][i]
+        );
+      }
+      function bars(
+        title,
+        entries,
+        parent = view,
+        fmt = String,
+        sorted = true,
+      ) {
+        const p = panel(title, parent);
+        if (sorted) entries.sort((a, b) => b[1] - a[1]);
+        let max = 1;
+        for (const [, v] of entries) max = Math.max(max, Math.abs(v));
+        for (const [k, v] of entries.slice(0, 16)) {
+          row(p, k, fmt(v));
+          let b = el("div", p, undefined, "bar");
+          b.style.width = (100 * Math.abs(v)) / max + "%";
+          if (v < 0) b.style.background = "#ff9378";
+        }
+        return p;
+      }
+      const report = /*REPORT*/null;
+      async function start() {
+        const wasm = await WebAssembly.instantiate(
+          await (await fetch("navgrid.wasm")).arrayBuffer(),
+        );
+        const { search, wall, parent, visited } = wasm.instance.exports;
+        const w = 36,
+          h = 20,
+          N = w * h;
+        let start = 362,
+          end = 393,
+          mode = 0,
+          tool = 0,
+          draw = -1;
+        const walls = new Uint8Array(N),
+          names = ["A*", "Dijkstra", "Jump search", "Flow field"];
+        const actions = names.map((name, i) =>
+          button(name, () => {
+            mode = i;
+            render();
+          }),
+        );
+        const edit = el("select", tools);
+        edit.setAttribute("aria-label", "Edit grid");
+        for (const n of ["Draw or erase", "Move start", "Move goal"])
+          el("option", edit, n);
+        edit.onchange = () => (tool = edit.selectedIndex);
+        button("Maze", maze);
+        button("Clear", () => {
+          walls.fill(0);
+          render();
+        });
+        const p = panel("Route explorer");
+        let canvas = el("canvas", p);
+        canvas.width = w * 32;
+        canvas.height = h * 32;
+        canvas.setAttribute(
+          "aria-label",
+          "Grid with green start and orange goal. Use the editing menu to move either point.",
+        );
+        const ctx = canvas.getContext("2d");
+        el(
+          "p",
+          p,
+          "Drag to paint walls. Green marks the start, orange marks the goal. Blue cells were expanded. Flow arrows point toward the goal.",
+        );
+        const compare = panel("Same grid · expanded cells");
+        const rows = names.map((n) => row(compare, n, "").lastChild);
+        function maze() {
+          walls.fill(0);
+          start = 362;
+          end = 393;
+          for (let x = 5; x < w - 2; x += 5)
+            for (let y = 0; y < h; y++)
+              if (Math.abs(y - (x % 2 ? 4 : 15)) > 1) walls[y * w + x] = 1;
+          render();
+        }
+        function render() {
+          for (let i = 0; i < N; i++) wall(i, walls[i]);
+          const statsFor = names.map((n, i) => {
+            actions[i].classList.toggle("active", i === mode);
+            const dist = search(i, start, end);
+            let count = 0;
+            for (let j = 0; j < N; j++) count += visited(j);
+            rows[i].textContent =
+              count + " expanded · " + (dist < 0 ? "blocked" : dist + " steps");
+            return count;
+          });
+          const distance = search(mode, start, end);
+          stats({
+            "Shortest route": distance < 0 ? "Blocked" : distance + " steps",
+            Expanded: statsFor[mode],
+            Walls: walls.reduce((a, b) => a + b, 0),
+            Grid: "36 × 20",
+          });
+          notice.textContent =
+            "WebAssembly  /  " + names[mode] + "  /  four directions";
+          const xy = (i) => [(i % w) * 32 + 16, Math.floor(i / w) * 32 + 16];
+          for (let i = 0; i < N; i++) {
+            let [x, y] = xy(i);
+            ctx.fillStyle = walls[i]
+              ? "#738397"
+              : visited(i)
+                ? "#264964"
+                : "#101722";
+            ctx.fillRect(x - 15, y - 15, 30, 30);
+            if (mode === 3 && parent(i) >= 0) {
+              let [u, v] = xy(parent(i));
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.rotate(Math.atan2(v - y, u - x));
+              ctx.beginPath();
+              ctx.moveTo(-4, -5);
+              ctx.lineTo(3, 0);
+              ctx.lineTo(-4, 5);
+              ctx.strokeStyle = "#7cb5cc";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+          if (distance >= 0) {
+            ctx.beginPath();
+            for (let i = mode === 3 ? start : end; i >= 0; i = parent(i))
+              ctx.lineTo(...xy(i));
+            ctx.strokeStyle = "#cff475";
+            ctx.lineWidth = 7;
+            ctx.lineJoin = "round";
+            ctx.stroke();
+          }
+          for (const i of [start, end]) {
+            ctx.beginPath();
+            ctx.arc(...xy(i), 12, 0, Math.PI * 2);
+            ctx.fillStyle = i === start ? "#cff475" : "#ffa879";
+            ctx.fill();
+          }
+        }
+        function paint(e, first) {
+          const b = canvas.getBoundingClientRect(),
+            x = Math.floor(((e.clientX - b.left) / b.width) * w),
+            y = Math.floor(((e.clientY - b.top) / b.height) * h),
+            i = y * w + x;
+          if (x < 0 || x >= w || y < 0 || y >= h || i === start || i === end)
+            return;
+          if (tool) {
+            walls[i] = 0;
+            if (tool === 1) start = i;
+            else end = i;
+          } else {
+            if (first) draw = 1 - walls[i];
+            if (draw < 0) return;
+            walls[i] = draw;
+          }
+          render();
+        }
+        canvas.onpointerdown = (e) => {
+          canvas.setPointerCapture(e.pointerId);
+          draw = -1;
+          paint(e, true);
+        };
+        canvas.onpointermove = (e) => {
+          if (canvas.hasPointerCapture(e.pointerId)) paint(e, false);
+        };
+        maze();
+      }
+      start().catch(
+        () =>
+          (notice.textContent =
+            "Unable to load the WebAssembly module. Use an HTTP server to open the playground."),
+      );
+    </script>
+  </body>
+</html>
