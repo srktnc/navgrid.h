@@ -1,0 +1,16 @@
+name: Build playground module
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y lld
+      - run: sh build-web.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: navgrid-wasm
+          path: docs/navgrid.wasm
