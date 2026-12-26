@@ -1,5 +1,12 @@
 name: Build playground module
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/web.c'
+      - 'navgrid.h'
+      - 'build-web.sh'
+      - '.github/workflows/wasm.yml'
 permissions:
   contents: read
 jobs:
