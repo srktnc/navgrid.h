@@ -4,6 +4,18 @@
 
 Compare A*, Dijkstra, jump point search and flow fields on a four-way grid.
 
+## Package installation
+
+With [Homebrew](https://github.com/srktnc/homebrew-packages#homebrew), review the [formula](https://github.com/srktnc/homebrew-packages/blob/main/Formula/navgrid.rb) before trusting it.
+
+```sh
+brew tap srktnc/packages
+brew trust --formula srktnc/packages/navgrid
+brew install srktnc/packages/navgrid
+```
+
+Use the include directory at `$(brew --prefix srktnc/packages/navgrid)/include`.
+
 ## Try a route
 
 Copy `navgrid.h` to your include path. Set nonzero wall bytes for blocked cells. Keep one scratch record per cell.
